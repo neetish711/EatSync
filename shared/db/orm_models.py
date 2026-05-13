@@ -330,7 +330,7 @@ class ConversationSessionORM(Base):
     active_agent: Mapped[str | None] = mapped_column(String(64), nullable=True)
     message_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     context_summary: Mapped[str | None] = mapped_column(Text, nullable=True)
-    metadata: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
+    session_metadata: Mapped[dict[str, Any]] = mapped_column("metadata", JSONB, nullable=False, default=dict)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
@@ -357,7 +357,7 @@ class MemoryRecordORM(Base):
     embedding_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
     source: Mapped[str] = mapped_column(String(64), nullable=False, default="conversation")
     importance_score: Mapped[float] = mapped_column(Float, nullable=False, default=1.0)
-    metadata: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
+    record_metadata: Mapped[dict[str, Any]] = mapped_column("metadata", JSONB, nullable=False, default=dict)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
