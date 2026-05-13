@@ -43,3 +43,4 @@ class VoiceEscalationAgent(BaseAgent):
 
 
 voice_escalation_agent = VoiceEscalationAgent()
+voice_agent = voice_escalation_agent

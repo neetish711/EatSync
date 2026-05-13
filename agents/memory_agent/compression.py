@@ -31,7 +31,7 @@ Summary (be concise, factual, third-person):"""
 
 async def compress_session(phone: str, user_id: str) -> str | None:
     """Compress a working memory session into a summary, extract facts to Mem0."""
-    messages = await conversation_buffer.get_history(phone)
+    messages = await conversation_buffer.get_messages(phone)
     if len(messages) < 4:
         return None
 

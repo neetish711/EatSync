@@ -31,7 +31,7 @@ def compress_stale_sessions_all_users() -> None:
                     )
                     from agents.memory_agent.compression import compress_session
 
-                    await compress_session(str(user.id), phone)
+                    await compress_session(phone, str(user.id))
             except Exception as exc:
                 logger.error(
                     "Session compression failed for user %s: %s", user.id, exc
@@ -48,7 +48,7 @@ def compress_user_session(user_id: str, phone: str) -> None:
         from agents.memory_agent.compression import compress_session
 
         try:
-            await compress_session(user_id, phone)
+            await compress_session(phone, user_id)
             logger.info("On-demand session compression complete for user %s", user_id)
         except Exception as exc:
             logger.error(
