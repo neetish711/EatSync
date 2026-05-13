@@ -1,0 +1,20 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv for fast dependency resolution
+RUN pip install --no-cache-dir uv
+
+COPY pyproject.toml .
+RUN uv sync --no-dev
+
+COPY . .
+
+CMD ["uv", "run", "celery", "-A", "workers.celery_app", "worker", \
+     "-l", "info", \
+     "-Q", "default,reminders,voice,accountability,memory", \
+     "--concurrency=2"]
